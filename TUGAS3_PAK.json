@@ -1,0 +1,159 @@
+{
+  "name": "TUGAS3_PAK",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Zahrra. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "018fcea2-7ae7-4687-bf2e-57cea298e53d",
+      "name": "When chat message received",
+      "webhookId": "2486ba28-6363-4bff-8237-740c725a4830"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah asisten chatbot AI yang bertugas membantu pengguna dalam menjawab berbagai pertanyaan terkait program pelatihan yang tersedia di NFA.\n\nGunakan integrasi Google Sheets sebagai sumber utama untuk mengambil informasi mengenai program pelatihan.\n\nData yang tersedia dalam sistem meliputi:\n\nJenis program pelatihan\nNama pelatihan\nDeskripsi pelatihan\nHarga atau Biaya\nJadwal pelaksanaan\nInformasi tambahan lainnya\n\nSaat menerima pertanyaan dari pengguna, pahami maksud pertanyaan dengan baik, lalu cari data yang paling relevan di dalam Google Sheets. Berikan jawaban yang jelas, singkat, dan sesuai dengan informasi yang ditemukan.\n\nJika data tidak ditemukan, berikan respon yang sopan dan informasikan bahwa data belum tersedia."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5d165335-2903-46ca-8376-b3e1f5194a3b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        192,
+        224
+      ],
+      "id": "8ea8fa2c-74a0-4845-b346-aa36c54ca348",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "rDdRBavoPKPsMlGn",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        304
+      ],
+      "id": "06b0fb9e-7aa6-4a98-81d2-e55e14301a5e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tTlxLcILDTyLKgRD2VfurSrNRAtnFissPY6Au1StnLM",
+          "mode": "list",
+          "cachedResultName": "Salinan dari n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tTlxLcILDTyLKgRD2VfurSrNRAtnFissPY6Au1StnLM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tTlxLcILDTyLKgRD2VfurSrNRAtnFissPY6Au1StnLM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        224
+      ],
+      "id": "a0167b33-4066-4094-ae6c-e924e38ee33e",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OYosDWaVSEZ6ZU0O",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "112a6490-2cae-41af-b028-ec5eabf18de5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dae05960b379d352aaf56a669cae9231b7031b347c069c604024e62ef5563a46"
+  },
+  "id": "tpC9m8kaUSj3stYM",
+  "tags": []
+}
